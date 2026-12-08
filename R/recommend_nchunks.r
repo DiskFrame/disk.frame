@@ -12,7 +12,7 @@
 #'   more chunks the smaller the chunk size and more likely that each chunk can
 #'   fit into RAM
 #' @param ram_size The amount of RAM available which is usually computed. Except on RStudio with R3.6+
-#' @importFrom pryr object_size
+#' @importFrom lobstr obj_size
 #' @importFrom utils memory.limit
 #' @importFrom benchmarkme get_ram
 #' @export
@@ -26,7 +26,7 @@ recommend_nchunks <- function(df, type = "csv", minchunks = data.table::getDTthr
   dfsize = 0
   if ("data.frame" %in% class(df)) {
     # the df's size in gigabytes
-    dfsize = as.numeric(pryr::object_size(df))/1024/1024/1024
+    dfsize = as.numeric(lobstr::obj_size(df))/1024/1024/1024
   } else if ("disk.frame" %in% class(df)) {
     return(nchunks(df))
   } else if (is.numeric(df) & type == "csv") {
