@@ -13,7 +13,6 @@
 #' @importFrom glue glue
 #' @importFrom data.table foverlaps data.table setDT setkeyv
 #' @importFrom future.apply future_lapply
-#' @importFrom pryr do_call
 #' @export
 #' @examples
 #' library(data.table)

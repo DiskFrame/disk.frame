@@ -1,7 +1,6 @@
 #' Convert CSV file(s) to disk.frame format
 #' @importFrom glue glue
 #' @importFrom fs dir_delete
-#' @importFrom pryr do_call
 #' @param infile The input CSV file or files
 #' @param outdir The directory to output the disk.frame to
 #' @param inmapfn A function to be applied to the chunk read in from CSV before
@@ -37,7 +36,6 @@
 #'   except the default one.
 #' @param ... passed to data.table::fread, disk.frame::as.disk.frame,
 #'   disk.frame::shard
-#' @importFrom pryr do_call
 #@importFrom LaF detect_dm_csv process_blocks
 #' @importFrom bigreadr split_file get_split_files
 #' @family ingesting data

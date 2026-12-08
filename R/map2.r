@@ -28,7 +28,6 @@ cmap2 <- function(.x, .y, .f, ...){
 
 
 #' @export
-#' @importFrom pryr do_call
 cmap2.disk.frame <- function(.x, .y, .f, ..., outdir = tempfile(fileext = ".df"), .progress = TRUE) {
   if(!"disk.frame" %in% class(.x)) {
     code = deparse(substitute(cmap2.disk.frame(.x,.y, ...))) %>% paste(collapse = "\n")
